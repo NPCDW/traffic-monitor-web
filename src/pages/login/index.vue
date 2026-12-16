@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TrendCharts } from "@element-plus/icons-vue";
 import LoginForm from "./components/LoginForm.vue";
+import ThemeSwitcher from "../../components/ThemeSwitcher.vue";
 </script>
 
 <template>
@@ -10,6 +11,7 @@ import LoginForm from "./components/LoginForm.vue";
         <span class="brand-symbol"><TrendCharts /></span>
         <span>流量监控</span>
       </a>
+      <ThemeSwitcher />
     </header>
 
     <section class="login-card" aria-labelledby="login-title">

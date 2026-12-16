@@ -3,10 +3,64 @@
 @tailwind utilities;
 
 html:root {
+  color-scheme: light;
+  --app-bg: #f4f8f6;
+  --app-surface: #fff;
+  --app-surface-subtle: #f7faf6;
+  --app-surface-muted: #fafcfa;
+  --app-surface-overlay: #ffffffd9;
+  --app-text-heading: #28493e;
+  --app-text: #546c65;
+  --app-text-muted: #6e8074;
+  --app-text-subtle: #819185;
+  --app-border: #e3ebe5;
+  --app-border-subtle: #edf2e9;
+  --app-focus: #82cfc0;
+  --app-accent-text: #426d52;
+  --app-accent-strong: #2d5f48;
+  --app-accent-muted: #6d8872;
+  --app-accent-soft: #f1f7ee;
+  --app-accent-border: #d1e5d1;
+  --app-usage-bg: #e9f4e9;
+  --app-usage-glow: #dcefdc;
+  --app-ring-bg: #e7f3e5;
+  --app-ring-track: #d4e7d6;
+  --app-tag-bg: #ffffff77;
+  --app-uplink-bg: #eaf5ee;
+  --app-uplink-text: #64a487;
+  --app-downlink-bg: #edf4f8;
+  --app-downlink-text: #76a9c4;
+  --app-warning-bg: #fbf2e8;
+  --app-warning-text: #9c754c;
+  --app-warning-border: #efe2d2;
+  --app-warning-strong: #b76a50;
+  --app-error: #b85e4d;
+  --app-error-border: #d88576;
+  --app-progress-time: #9bb983;
+  --app-progress-traffic: #48a78e;
+  --app-progress-track: #e6ede2;
+  --chart-uplink: #69baa4;
+  --chart-uplink-line: #45a88f;
+  --chart-uplink-fill: #51b59c18;
+  --chart-downlink: #9fc8dc;
+  --chart-downlink-line: #6eafce;
+  --chart-downlink-fill: #70afce17;
+  --chart-grid: #edf2ee;
+  --chart-tooltip-bg: #284d43;
+  --chart-tooltip-text: #fff;
+  --login-bg: #a8dfd8;
+  --login-overlay: linear-gradient(180deg, #e9ffef1a 0%, #f1fff500 50%, #063e4d29 100%);
+  --login-card-bg: #ffffffed;
+  --login-card-border: #fff;
+  --login-card-shadow: 0 16px 70px #1d6f6521, 0 2px 8px #ffffff30 inset;
+  --login-brand: #244f4c;
+  --login-input-bg: #f8fbf8;
+  --login-placeholder: #a3b1a8;
+  --login-input-focus: #238e7d0c;
   font-family:
     "Inter", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  color: #233e39;
-  background: #f4f8f6;
+  color: var(--app-text);
+  background: var(--app-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -18,14 +72,81 @@ html:root {
   --el-color-primary-light-9: #edf7f3;
   --el-color-primary-dark-2: #187262;
   --el-color-success: #238e7d;
-  --el-text-color-primary: #233e39;
-  --el-text-color-regular: #546c65;
-  --el-text-color-secondary: #7c8d86;
-  --el-border-color: #dce7e1;
-  --el-border-color-light: #e8eeea;
+  --el-text-color-primary: var(--app-text-heading);
+  --el-text-color-regular: var(--app-text);
+  --el-text-color-secondary: var(--app-text-muted);
+  --el-border-color: var(--app-border);
+  --el-border-color-light: var(--app-border-subtle);
+  --el-bg-color: var(--app-surface);
+  --el-bg-color-page: var(--app-bg);
+  --el-bg-color-overlay: var(--app-surface);
+  --el-fill-color-blank: var(--app-surface);
   --el-border-radius-base: 9px;
   --el-font-family:
     "Inter", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html.dark {
+  color-scheme: dark;
+  --app-bg: #111615;
+  --app-surface: #1b2320;
+  --app-surface-subtle: #202a25;
+  --app-surface-muted: #202824;
+  --app-surface-overlay: #1b2320eb;
+  --app-text-heading: #e0ece5;
+  --app-text: #c1d0c7;
+  --app-text-muted: #9eafa7;
+  --app-text-subtle: #94a69b;
+  --app-border: #34443b;
+  --app-border-subtle: #2a382f;
+  --app-focus: #5bb79f;
+  --app-accent-text: #a6d4b6;
+  --app-accent-strong: #c5e8cf;
+  --app-accent-muted: #a0bda7;
+  --app-accent-soft: #25382b;
+  --app-accent-border: #3b5844;
+  --app-usage-bg: #203329;
+  --app-usage-glow: #2a4434;
+  --app-ring-bg: #22372b;
+  --app-ring-track: #395442;
+  --app-tag-bg: #13261d66;
+  --app-uplink-bg: #21392e;
+  --app-uplink-text: #85c8a5;
+  --app-downlink-bg: #22343e;
+  --app-downlink-text: #9ecbe0;
+  --app-warning-bg: #382c23;
+  --app-warning-text: #dfb887;
+  --app-warning-border: #5a4431;
+  --app-warning-strong: #e6a28a;
+  --app-error: #f0a08f;
+  --app-error-border: #ce8876;
+  --app-progress-time: #abc88e;
+  --app-progress-traffic: #67c4a5;
+  --app-progress-track: #344637;
+  --chart-uplink: #72c5a8;
+  --chart-uplink-line: #72c5a8;
+  --chart-uplink-fill: #72c5a825;
+  --chart-downlink: #8bbcd6;
+  --chart-downlink-line: #8bbcd6;
+  --chart-downlink-fill: #8bbcd625;
+  --chart-grid: #2d3a33;
+  --chart-tooltip-bg: #d8e8df;
+  --chart-tooltip-text: #1b3026;
+  --login-bg: #102521;
+  --login-overlay: linear-gradient(180deg, #081a1bb3 0%, #07171380 50%, #041311b3 100%);
+  --login-card-bg: #17211fed;
+  --login-card-border: #3c5147;
+  --login-card-shadow: 0 16px 70px #0006, 0 1px 0 #ffffff08 inset;
+  --login-brand: #d5eee4;
+  --login-input-bg: #111b17;
+  --login-placeholder: #8fa398;
+  --login-input-focus: #67c4a51c;
+  --el-color-primary-light-3: #4caa96;
+  --el-color-primary-light-5: #396f60;
+  --el-color-primary-light-7: #2b5144;
+  --el-color-primary-light-8: #254137;
+  --el-color-primary-light-9: #20372e;
+  --el-color-success: #67c4a5;
 }
 
 * {
@@ -48,7 +169,7 @@ button:disabled {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #82cfc0;
+  outline: 3px solid var(--app-focus);
   outline-offset: 4px;
 }
 button svg {

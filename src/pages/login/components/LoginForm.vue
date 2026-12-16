@@ -99,10 +99,10 @@ async function login() {
   margin-bottom: 10px;
   font-size: 13px;
   font-weight: 500;
-  color: #365a4e;
+  color: var(--app-text-heading);
 }
 .token-label span {
-  color: #94a69b;
+  color: var(--app-text-subtle);
   font-size: 11px;
   font-weight: 400;
 }
@@ -112,23 +112,23 @@ async function login() {
   gap: 11px;
   height: 49px;
   padding: 0 13px;
-  background: #f8fbf8;
-  border: 1px solid #dce7de;
+  background: var(--login-input-bg);
+  border: 1px solid var(--app-border);
   border-radius: 9px;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
   &:focus-within {
-    border-color: #59ac94;
-    box-shadow: 0 0 0 3px #238e7d0c;
+    border-color: var(--app-progress-traffic);
+    box-shadow: 0 0 0 3px var(--login-input-focus);
   }
   &.has-error {
-    border-color: #d88576;
+    border-color: var(--app-error-border);
   }
   .lock-icon {
     width: 17px;
     height: 17px;
-    color: #8aa493;
+    color: var(--app-text-subtle);
     flex-shrink: 0;
   }
   input {
@@ -136,12 +136,12 @@ async function login() {
     min-width: 0;
     border: 0;
     background: transparent;
-    color: #2e5146;
+    color: var(--app-text-heading);
     outline: none;
     font-size: 13px;
   }
   input::placeholder {
-    color: #a3b1a8;
+    color: var(--login-placeholder);
   }
 }
 .visibility-button {
@@ -149,7 +149,7 @@ async function login() {
   margin-right: -4px;
   border: 0;
   background: transparent;
-  color: #8aa493;
+  color: var(--app-text-subtle);
   display: grid;
   place-items: center;
   border-radius: 4px;
@@ -158,12 +158,12 @@ async function login() {
     height: 17px;
   }
   &:hover {
-    color: #238e7d;
+    color: var(--el-color-primary);
   }
 }
 .form-error {
   margin: 8px 0 0;
-  color: #b85e4d;
+  color: var(--app-error);
   font-size: 12px;
 }
 .login-options {
@@ -175,14 +175,14 @@ async function login() {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #6a8070;
+  color: var(--app-text-muted);
   font-size: 12px;
   cursor: pointer;
   input {
     width: 14px;
     height: 14px;
     margin: 0;
-    accent-color: #238e7d;
+    accent-color: var(--el-color-primary);
   }
 }
 .login-submit.el-button {
@@ -204,7 +204,7 @@ async function login() {
   justify-content: center;
   gap: 5px;
   margin: 22px 0 0;
-  color: #6f8376;
+  color: var(--app-text-muted);
   font-size: 11px;
   svg {
     width: 12px;

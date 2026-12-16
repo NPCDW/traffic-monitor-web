@@ -4,6 +4,8 @@
 
 后端地址: [traffic-monitor](https://github.com/NPCDW/traffic-monitor)
 
+登录页和监控面板右上角可选择浅色、深色或跟随系统主题。默认跟随系统，系统外观变化时自动切换；手动选择会保存在当前浏览器中。
+
 ## 开发
 
 Node.js 版本请参考 `.nvmrc`。

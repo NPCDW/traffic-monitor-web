@@ -7,7 +7,7 @@
   min-height: 100vh;
   min-height: 100svh;
   padding: 108px 24px 90px;
-  background: #a8dfd8 url("../../assets/images/coast.webp") center center /
+  background: var(--login-bg) url("../../assets/images/coast.webp") center center /
     cover no-repeat;
 
   &::before {
@@ -15,24 +15,23 @@
     z-index: -1;
     inset: 0;
     content: "";
-    background: linear-gradient(
-      180deg,
-      #e9ffef1a 0%,
-      #f1fff500 50%,
-      #063e4d29 100%
-    );
+    background: var(--login-overlay);
   }
 }
 
 .login-header {
   position: absolute;
   inset: 32px 48px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 .login-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #244f4c;
+  color: var(--login-brand);
   text-decoration: none;
   font-size: 19px;
   font-weight: 650;
@@ -57,12 +56,10 @@
 .login-card {
   width: 416px;
   padding: 42px 40px 38px;
-  background: #ffffffed;
-  border: 1px solid #ffffff;
+  background: var(--login-card-bg);
+  border: 1px solid var(--login-card-border);
   border-radius: 22px;
-  box-shadow:
-    0 16px 70px #1d6f6521,
-    0 2px 8px #ffffff30 inset;
+  box-shadow: var(--login-card-shadow);
   backdrop-filter: blur(18px);
   animation: arrive 0.6s ease-out;
 }
@@ -78,7 +75,7 @@
   }
   h1 {
     margin: 0 0 10px;
-    color: #21473e;
+    color: var(--app-text-heading);
     font-size: 29px;
     font-weight: 650;
     letter-spacing: 1px;
@@ -86,7 +83,7 @@
   }
   p {
     margin: 0;
-    color: #798c82;
+    color: var(--app-text-muted);
     font-size: 13px;
     line-height: 1.8;
   }

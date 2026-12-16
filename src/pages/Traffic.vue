@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import {
   Calendar,
@@ -27,8 +27,11 @@ import trafficApi, {
 } from "../api/traffic";
 import { formatBytes, formatDate, formatDateTime } from "../util/str_util";
 import { useTokenStore } from "../store/token";
+import { useThemeStore } from "../store/theme";
+import ThemeSwitcher from "../components/ThemeSwitcher.vue";
 
 const router = useRouter();
+const theme = useThemeStore();
 const appState = ref<AppState | null>(null);
 const version = ref("");
 const loading = ref(false);
@@ -115,6 +118,8 @@ function createChart(
 ) {
   if (!canvas) return;
   const line = type === "line";
+  const styles = getComputedStyle(document.documentElement);
+  const color = (name: string) => styles.getPropertyValue(name).trim();
   charts.push(
     new Chart<"bar" | "line">(canvas, {
       type,
@@ -124,8 +129,10 @@ function createChart(
           {
             label: "上行",
             data: uplink,
-            backgroundColor: line ? "#51b59c18" : "#69baa4",
-            borderColor: "#45a88f",
+            backgroundColor: color(
+              line ? "--chart-uplink-fill" : "--chart-uplink",
+            ),
+            borderColor: color("--chart-uplink-line"),
             borderWidth: line ? 2 : 0,
             borderRadius: 3,
             borderSkipped: false,
@@ -138,8 +145,10 @@ function createChart(
           {
             label: "下行",
             data: downlink,
-            backgroundColor: line ? "#70afce17" : "#9fc8dc",
-            borderColor: "#6eafce",
+            backgroundColor: color(
+              line ? "--chart-downlink-fill" : "--chart-downlink",
+            ),
+            borderColor: color("--chart-downlink-line"),
             borderWidth: line ? 2 : 0,
             borderRadius: 3,
             borderSkipped: false,
@@ -167,7 +176,7 @@ function createChart(
             grid: { display: false },
             border: { display: false },
             ticks: {
-              color: "#6e8074",
+              color: color("--app-text-muted"),
               font: { size: 11 },
               maxTicksLimit: line ? 5 : 8,
               maxRotation: 0,
@@ -179,10 +188,10 @@ function createChart(
           },
           y: {
             beginAtZero: true,
-            grid: { color: "#edf2ee", tickLength: 0 },
+            grid: { color: color("--chart-grid"), tickLength: 0 },
             border: { display: false, dash: [4, 4] },
             ticks: {
-              color: "#6e8074",
+              color: color("--app-text-muted"),
               font: { size: 11 },
               padding: 10,
               maxTicksLimit: 5,
@@ -193,7 +202,9 @@ function createChart(
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#284d43",
+            backgroundColor: color("--chart-tooltip-bg"),
+            titleColor: color("--chart-tooltip-text"),
+            bodyColor: color("--chart-tooltip-text"),
             padding: 12,
             cornerRadius: 9,
             callbacks: {
@@ -353,6 +364,7 @@ async function sendTodayStatistics() {
   }
 }
 
+watch(() => theme.isDark, redrawCharts, { flush: "post" });
 onMounted(refreshData);
 onBeforeUnmount(() => {
   disposed = true;
@@ -370,6 +382,7 @@ onBeforeUnmount(() => {
         >
         <span class="current-page"><Monitor />流量概览</span>
         <div class="header-account">
+          <ThemeSwitcher />
           <span
             class="connection-state"
             :class="{
@@ -444,7 +457,9 @@ onBeforeUnmount(() => {
             class="usage-ring"
             :style="{
               '--progress': Math.min(100, usedPercent) + '%',
-              '--ring-color': exceeded ? '#cf826d' : '#4ca88d',
+              '--ring-color': exceeded
+                ? 'var(--app-warning-strong)'
+                : 'var(--app-progress-traffic)',
             }"
             role="img"
             :aria-label="
@@ -797,12 +812,12 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .dashboard {
   min-height: 100vh;
-  background: #f4f8f6;
+  background: var(--app-bg);
 }
 .app-header {
   height: 75px;
-  background: #fff;
-  border-bottom: 1px solid #e6eee8;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
 }
 .header-inner {
   max-width: 1296px;
@@ -816,7 +831,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #294e43;
+  color: var(--app-text-heading);
   font-size: 18px;
   font-weight: 650;
   letter-spacing: 1px;
@@ -828,7 +843,7 @@ onBeforeUnmount(() => {
   width: 35px;
   height: 35px;
   color: #fff;
-  background: #278f79;
+  background: var(--el-color-primary);
   border-radius: 11px;
   svg {
     width: 22px;
@@ -842,9 +857,9 @@ onBeforeUnmount(() => {
   gap: 8px;
   margin-left: 65px;
   padding: 0 5px;
-  color: #32886f;
+  color: var(--app-accent-text);
   font-size: 13px;
-  border-bottom: 2px solid #3e9e83;
+  border-bottom: 2px solid var(--app-progress-traffic);
   svg {
     width: 17px;
     height: 17px;
@@ -860,7 +875,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #9a8979;
+  color: var(--app-warning-text);
   font-size: 11px;
   i {
     width: 6px;
@@ -869,7 +884,7 @@ onBeforeUnmount(() => {
     background: #c8a582;
   }
   &.connected {
-    color: #6d8e7a;
+    color: var(--app-accent-muted);
     i {
       background: #66af87;
       box-shadow: 0 0 0 3px #66af8710;
@@ -883,14 +898,14 @@ onBeforeUnmount(() => {
   padding: 7px 0;
   background: transparent;
   border: 0;
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 12px;
   svg {
     width: 16px;
     height: 16px;
   }
   &:hover {
-    color: #278f79;
+    color: var(--el-color-primary);
   }
 }
 .dashboard-main {
@@ -906,7 +921,7 @@ onBeforeUnmount(() => {
   margin-bottom: 27px;
   h1 {
     margin: 0 0 8px;
-    color: #28493e;
+    color: var(--app-text-heading);
     font-size: 26px;
     line-height: 1.4;
     font-weight: 650;
@@ -914,7 +929,7 @@ onBeforeUnmount(() => {
   }
   p {
     margin: 0;
-    color: #6e8074;
+    color: var(--app-text-muted);
     font-size: 12px;
   }
 }
@@ -927,7 +942,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 12px;
   svg {
     width: 15px;
@@ -937,9 +952,9 @@ onBeforeUnmount(() => {
 .heading-actions .el-button {
   height: 35px;
   font-size: 12px;
-  color: #6f8576;
-  background: #fff;
-  border-color: #dfe8e0;
+  color: var(--app-text-muted);
+  background: var(--app-surface);
+  border-color: var(--app-border);
 }
 .error-banner {
   display: flex;
@@ -948,16 +963,16 @@ onBeforeUnmount(() => {
   gap: 14px;
   margin-bottom: 20px;
   padding: 12px 16px;
-  background: #fbf2e8;
-  color: #9c754c;
-  border: 1px solid #efe2d2;
+  background: var(--app-warning-bg);
+  color: var(--app-warning-text);
+  border: 1px solid var(--app-warning-border);
   border-radius: 10px;
   font-size: 12px;
   button {
     background: transparent;
     padding: 4px;
     border: 0;
-    color: #8a622f;
+    color: var(--app-warning-text);
     white-space: nowrap;
     text-decoration: underline;
   }
@@ -971,7 +986,7 @@ onBeforeUnmount(() => {
 .usage-card,
 .metric-card {
   min-width: 0;
-  border: 1px solid #e1ebe3;
+  border: 1px solid var(--app-border);
   border-radius: 16px;
 }
 .usage-card {
@@ -981,14 +996,14 @@ onBeforeUnmount(() => {
   gap: 20px;
   padding: 24px 28px;
   background:
-    radial-gradient(ellipse at 100% 0%, #dcefdc 0%, transparent 65%), #e9f4e9;
+    radial-gradient(ellipse at 100% 0%, var(--app-usage-glow) 0%, transparent 65%), var(--app-usage-bg);
 }
 .metric-label {
   display: flex;
   align-items: center;
   gap: 7px;
   margin: 0;
-  color: #6b8774;
+  color: var(--app-accent-muted);
   font-size: 12px;
 }
 .small-dot {
@@ -1004,7 +1019,7 @@ onBeforeUnmount(() => {
   overflow-wrap: anywhere;
   display: block;
   margin: 12px 0 3px;
-  color: #2d5f48;
+  color: var(--app-accent-strong);
   font-size: 33px;
   line-height: 1.35;
   font-weight: 600;
@@ -1013,10 +1028,10 @@ onBeforeUnmount(() => {
 }
 .usage-limit {
   margin: 0;
-  color: #6d8872;
+  color: var(--app-accent-muted);
   font-size: 11px;
   span {
-    color: #6d8872;
+    color: var(--app-accent-muted);
     margin-left: 6px;
   }
 }
@@ -1026,13 +1041,13 @@ onBeforeUnmount(() => {
   align-items: center;
   margin-top: 16px;
   padding: 5px 9px;
-  border: 1px solid #d1e5d1;
-  background: #ffffff77;
+  border: 1px solid var(--app-accent-border);
+  background: var(--app-tag-bg);
   border-radius: 5px;
   font-size: 11px;
-  color: #6d8872;
+  color: var(--app-accent-muted);
   b {
-    color: #608267;
+    color: var(--app-accent-text);
     font-weight: 500;
   }
 }
@@ -1042,7 +1057,7 @@ onBeforeUnmount(() => {
   height: 116px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: conic-gradient(var(--ring-color) var(--progress), #d4e7d6 0);
+  background: conic-gradient(var(--ring-color) var(--progress), var(--app-ring-track) 0);
   padding: 8px;
   div {
     height: 100%;
@@ -1050,13 +1065,13 @@ onBeforeUnmount(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border: 5px solid #e7f3e5;
+    border: 5px solid var(--app-ring-bg);
     border-radius: 50%;
-    background: #e7f3e5;
+    background: var(--app-ring-bg);
   }
   strong {
     font-weight: 600;
-    color: #426d52;
+    color: var(--app-accent-text);
     font-size: 24px;
     line-height: 1.4;
     letter-spacing: -1px;
@@ -1066,24 +1081,24 @@ onBeforeUnmount(() => {
     }
   }
   span {
-    color: #6d8872;
+    color: var(--app-accent-muted);
     font-size: 11px;
     margin-top: 3px;
   }
 }
 .exceeded {
-  background: #fbf0e9;
-  border-color: #eedbd0;
+  background: var(--app-warning-bg);
+  border-color: var(--app-warning-border);
   .usage-ring div {
-    background: #fbf0e9;
-    border-color: #fbf0e9;
+    background: var(--app-warning-bg);
+    border-color: var(--app-warning-bg);
   }
   .remaining-tag b {
-    color: #b76a50;
+    color: var(--app-warning-strong);
   }
 }
 .metric-card {
-  background: #fff;
+  background: var(--app-surface);
   padding: 21px 25px;
 }
 .metric-top {
@@ -1103,22 +1118,22 @@ onBeforeUnmount(() => {
     height: 18px;
   }
   &.uplink {
-    background: #eaf5ee;
-    color: #64a487;
+    background: var(--app-uplink-bg);
+    color: var(--app-uplink-text);
   }
   &.downlink {
-    background: #edf4f8;
-    color: #76a9c4;
+    background: var(--app-downlink-bg);
+    color: var(--app-downlink-text);
   }
 }
 .period-label {
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 11px;
 }
 .metric-number {
   display: block;
   margin-top: 7px;
-  color: #354f40;
+  color: var(--app-text-heading);
   font-size: 27px;
   line-height: 1.4;
   font-weight: 550;
@@ -1130,7 +1145,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   margin: 15px 0 0;
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 11px;
 }
 .legend-dot {
@@ -1140,10 +1155,10 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   border-radius: 2px;
   &.green {
-    background: #69baa4;
+    background: var(--chart-uplink);
   }
   &.blue {
-    background: #9fc8dc;
+    background: var(--chart-downlink);
   }
 }
 .primary-grid {
@@ -1155,9 +1170,9 @@ onBeforeUnmount(() => {
 .panel {
   min-width: 0;
   padding: 23px 25px;
-  border: 1px solid #e3ebe5;
+  border: 1px solid var(--app-border);
   border-radius: 16px;
-  background: #fff;
+  background: var(--app-surface);
 }
 .panel-heading {
   display: flex;
@@ -1166,31 +1181,31 @@ onBeforeUnmount(() => {
   gap: 10px;
   h2 {
     margin: 0;
-    color: #3c5947;
+    color: var(--app-text-heading);
     font-size: 15px;
     line-height: 1.5;
     font-weight: 600;
   }
   p {
     margin: 6px 0 0;
-    color: #6e8074;
+    color: var(--app-text-muted);
     font-size: 11px;
   }
 }
 .range-label {
   padding: 6px 9px;
-  color: #8b9c8f;
+  color: var(--app-text-subtle);
   font-size: 11px;
-  border: 1px solid #e8eee8;
+  border: 1px solid var(--app-border-subtle);
   border-radius: 6px;
-  background: #fafcfa;
+  background: var(--app-surface-muted);
 }
 .chart-legend {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 11px;
   span {
     display: inline-flex;
@@ -1219,8 +1234,8 @@ onBeforeUnmount(() => {
   inset: 0;
   display: grid;
   place-items: center;
-  background: #ffffffd9;
-  color: #6e8074;
+  background: var(--app-surface-overlay);
+  color: var(--app-text-muted);
   font-size: 12px;
 }
 .cycle-panel {
@@ -1228,8 +1243,8 @@ onBeforeUnmount(() => {
   flex-direction: column;
 }
 .cycle-type {
-  color: #83a081;
-  background: #f1f7ee;
+  color: var(--app-accent-muted);
+  background: var(--app-accent-soft);
   padding: 4px 8px;
   border-radius: 5px;
   font-size: 11px;
@@ -1240,7 +1255,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 13px;
-  color: #819185;
+  color: var(--app-text-subtle);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   svg {
@@ -1249,7 +1264,7 @@ onBeforeUnmount(() => {
     flex-shrink: 0;
   }
   .date-connector {
-    color: #b9c5b8;
+    color: var(--app-text-subtle);
   }
 }
 .cycle-comparison {
@@ -1258,20 +1273,20 @@ onBeforeUnmount(() => {
   gap: 19px;
   margin-top: 23px;
   padding: 18px 16px;
-  background: #f7faf6;
-  border: 1px solid #edf2e9;
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border-subtle);
   border-radius: 11px;
 }
 .comparison-row {
-  --progress-color: #9bb983;
+  --progress-color: var(--app-progress-time);
 }
 .traffic-progress {
-  --progress-color: #48a78e;
+  --progress-color: var(--app-progress-traffic);
   &.is-exceeded {
-    --progress-color: #c68167;
+    --progress-color: var(--app-warning-strong);
     .progress-heading strong,
     .progress-caption > span:last-child {
-      color: #b76a50;
+      color: var(--app-warning-strong);
     }
   }
 }
@@ -1281,7 +1296,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 9px;
-  color: #55715c;
+  color: var(--app-accent-text);
   font-size: 12px;
   > span {
     display: inline-flex;
@@ -1289,7 +1304,7 @@ onBeforeUnmount(() => {
     gap: 7px;
   }
   strong {
-    color: #426d52;
+    color: var(--app-accent-text);
     font-size: 16px;
     font-weight: 550;
     line-height: 1.2;
@@ -1310,7 +1325,7 @@ onBeforeUnmount(() => {
   height: 7px;
   overflow: hidden;
   border-radius: 5px;
-  background: #e6ede2;
+  background: var(--app-progress-track);
   span {
     display: block;
     height: 100%;
@@ -1324,13 +1339,13 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 4px 10px;
   margin: 8px 0 0;
-  color: #819180;
+  color: var(--app-text-subtle);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
 .progress-unavailable {
   margin: 0;
-  color: #819180;
+  color: var(--app-text-subtle);
   font-size: 11px;
 }
 .cycle-details {
@@ -1345,13 +1360,13 @@ onBeforeUnmount(() => {
     gap: 12px;
   }
   dt {
-    color: #6e8074;
+    color: var(--app-text-muted);
     font-size: 11px;
     flex-shrink: 0;
   }
   dd {
     margin: 0;
-    color: #748c74;
+    color: var(--app-accent-muted);
     font-size: 11px;
     text-align: right;
     min-width: 0;
@@ -1369,7 +1384,7 @@ onBeforeUnmount(() => {
   gap: 9px;
   margin-top: auto;
   padding-top: 17px;
-  border-top: 1px solid #eff2ed;
+  border-top: 1px solid var(--app-border-subtle);
   .el-button {
     flex: 1;
     min-width: 0;
@@ -1377,12 +1392,12 @@ onBeforeUnmount(() => {
     height: 33px;
     padding: 8px;
     font-size: 11px;
-    color: #6b8069;
-    border-color: #e5ece2;
+    color: var(--app-text-muted);
+    border-color: var(--app-border);
   }
   .el-button:first-child {
-    background: #f5f9f2;
-    color: #5c7e54;
+    background: var(--app-accent-soft);
+    color: var(--app-accent-text);
   }
 }
 .cycle-empty {
@@ -1390,7 +1405,7 @@ onBeforeUnmount(() => {
   place-items: center;
   flex: 1;
   min-height: 200px;
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 12px;
 }
 .secondary-grid {
@@ -1408,7 +1423,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 16px;
   padding: 22px 2px 2px;
-  color: #6e8074;
+  color: var(--app-text-muted);
   font-size: 11px;
 }
 .server-details {
@@ -1433,7 +1448,7 @@ onBeforeUnmount(() => {
 }
 .modify-description {
   margin: 5px 0 24px;
-  color: #829285;
+  color: var(--app-text-muted);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -1441,8 +1456,8 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 12px;
   border-radius: 8px;
-  background: #f4f8f3;
-  color: #8d9c8d;
+  background: var(--app-surface-subtle);
+  color: var(--app-text-muted);
   font-size: 11px;
   line-height: 1.8;
 }
@@ -1505,11 +1520,10 @@ onBeforeUnmount(() => {
     font-size: 16px;
   }
   .current-page {
-    margin-left: 28px;
-    font-size: 12px;
+    display: none;
   }
   .header-account {
-    gap: 16px;
+    gap: 12px;
   }
   .logout-button span {
     display: none;
@@ -1579,6 +1593,9 @@ onBeforeUnmount(() => {
   }
 }
 @media (max-width: 420px) {
+  .connection-state {
+    display: none;
+  }
   .header-inner,
   .dashboard-main {
     padding-left: 16px;
