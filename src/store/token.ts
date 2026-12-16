@@ -17,6 +17,8 @@ export const useTokenStore = defineStore('token', () => {
     function setToken(token_para: string) {
         token.value = token_para
         axios.defaults.headers.common['Authorization'] = `Bearer ${token_para}`;
+        localStorage.removeItem('token')
+        sessionStorage.removeItem('token')
         if (useRememberPasswordStore().getRememberPassword() === 'true') {
             localStorage.setItem('token', token_para)
         } else {

@@ -2,6 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-.el-descriptions__header {
-    margin: 8px 0 !important;
+html:root {
+  font-family:
+    "Inter", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #233e39;
+  background: #f4f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --el-color-primary: #238e7d;
+  --el-color-primary-light-3: #60b0a3;
+  --el-color-primary-light-5: #91c7be;
+  --el-color-primary-light-7: #c3e1db;
+  --el-color-primary-light-8: #dceee9;
+  --el-color-primary-light-9: #edf7f3;
+  --el-color-primary-dark-2: #187262;
+  --el-color-success: #238e7d;
+  --el-text-color-primary: #233e39;
+  --el-text-color-regular: #546c65;
+  --el-text-color-secondary: #7c8d86;
+  --el-border-color: #dce7e1;
+  --el-border-color-light: #e8eeea;
+  --el-border-radius-base: 9px;
+  --el-font-family:
+    "Inter", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #82cfc0;
+  outline-offset: 4px;
+}
+button svg {
+  flex-shrink: 0;
+}
+.el-message {
+  max-width: calc(100vw - 32px);
+}
+.el-dialog {
+  border-radius: 18px;
+  padding: 24px;
+}
+.el-dialog__title {
+  font-weight: 600;
+}
+.el-overlay {
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -15,6 +15,7 @@ export default ({mode}) => {
     return defineConfig({
         server: {
             https: false,
+            allowedHosts: true,
             port: +env.VITE_DEV_SERVER_PORT,
             host: "0.0.0.0",
             // 本地跨域代理 https://cn.vitejs.dev/config/server-options.html#server-proxy

@@ -1,9 +1,7 @@
 import {createApp} from 'vue'
 import { createPinia } from 'pinia'
 import 'element-plus/dist/index.css'
-import 'element-plus/theme-chalk/dark/css-vars.css'
 import "./styles/common.scss";
-import "./styles/element-dark.scss";
 import "./styles/reset.scss";
 import "./styles/var.scss";
 import './style.css'
