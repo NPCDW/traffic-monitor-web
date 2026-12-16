@@ -8,13 +8,17 @@ import {ElementPlusResolver} from 'unplugin-vue-components/resolvers'
 import svgLoader from 'vite-svg-loader'
 
 // https://vitejs.dev/config/
-export default ({mode}) => {
-    console.log(mode)
+export default defineConfig(({mode}) => {
     const env = loadEnv(mode, process.cwd(), 'VITE_')
-    console.log(env)
-    return defineConfig({
+    return {
+        css: {
+            preprocessorOptions: {
+                scss: {
+                    api: 'modern',
+                },
+            },
+        },
         server: {
-            https: false,
             allowedHosts: true,
             port: +env.VITE_DEV_SERVER_PORT,
             host: "0.0.0.0",
@@ -49,5 +53,5 @@ export default ({mode}) => {
                 autoInstall: true,
             }),
         ],
-    })
-}
+    }
+})
